@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>University Marksheet</title>
+
+<style>
+    body {
+        background: #dcdcdc;
+        font-family: "Times New Roman", serif;
+        padding: 30px;
+    }
+
+    .marksheet {
+        background: #ffffff;
+        width: 900px;
+        margin: auto;
+        padding: 35px;
+        border: 3px double #000;
+        position: relative;
+    }
+
+    /* Watermark */
+    .marksheet::before {
+        content: "DAFFODIL INTERNATIONAL UNIVERSITY";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-30deg);
+        font-size: 45px;
+        color: rgba(0, 0, 0, 0.06);
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    /* Student Photo */
+    .student-photo {
+        position: absolute;
+        top: 35px;
+        right: 35px;
+        text-align: center;
+    }
+
+    .student-photo img {
+        width: 120px;
+        height: 140px;
+        object-fit: cover;
+        border: 2px solid #000;
+        padding: 4px;
+        background: #fff;
+    }
+
+    .student-photo p {
+        margin-top: 4px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* Header */
+    .header {
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid #000;
+        padding-bottom: 15px;
+    }
+
+    .header img {
+        width: 90px;
+    }
+
+    .header-text {
+        flex: 1;
+        text-align: center;
+    }
+
+    .header-text h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .header-text p {
+        margin: 4px 0;
+        font-size: 14px;
+    }
+
+    /* Title */
+    .title {
+        text-align: center;
+        margin: 20px 0;
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: underline;
+        letter-spacing: 1px;
+    }
+
+    /* Student Info */
+    .info table {
+        width: 100%;
+        font-size: 15px;
+        border-collapse: collapse;
+    }
+
+    .info td {
+        padding: 8px;
+    }
+
+    .label {
+        font-weight: bold;
+        width: 22%;
+    }
+
+    /* Marks Table */
+    table.marks {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 15px;
+    }
+
+    table.marks th,
+    table.marks td {
+        border: 1px solid #000;
+        padding: 8px;
+        text-align: center;
+    }
+
+    table.marks th {
+        background: #f0f0f0;
+        font-weight: bold;
+    }
+
+    table.marks tbody tr:nth-child(even) {
+        background: #fafafa;
+    }
+
+    /* SGPA */
+    .sgpa-box {
+        margin-top: 25px;
+        text-align: right;
+        font-size: 18px;
+        font-weight: bold;
+        border-top: 2px solid #000;
+        padding-top: 10px;
+    }
+
+    /* Footer */
+    .footer {
+        margin-top: 60px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+    }
+
+    .signature {
+        text-align: center;
+    }
+
+    .signature span {
+        display: block;
+        margin-bottom: 5px;
+        border-top: 1px solid #000;
+        width: 220px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Print Friendly */
+    @media print {
+        body {
+            background: none;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="marksheet">
+
+    <!-- Student Image -->
+ 
+
+    <!-- Header -->
+    <div class="header">
+        <img src="/static/university_logo.jpg" alt="University Logo">
+        <div class="header-text">
+            <h1>Daffodil International University</h1>
+            <p>Approved by UGC | NAAC Accredited</p>
+            <p>Daffodil Smart City, Ashulia, Dhaka, Bangladesh</p>
+        </div>
+    </div>
+
+    <div class="title">STATEMENT OF MARKS</div>
+
+    <!-- Student Info -->
+    <div class="info">
+        <table>
+            <tr>
+                <td class="label">Student Name</td>
+                <td>{{ student_name }}</td>
+                <td class="label">Department</td>
+                <td>{{ department }}</td>
+            </tr>
+            <tr>
+                <td class="label">Roll Number</td>
+                <td>{{ roll_no }}</td>
+                <td class="label">Semester</td>
+                <td>{{ semester }}</td>
+            </tr>
+            <tr>
+                <td class="label">Examination</td>
+                <td>End Semester Examination</td>
+                <td class="label">Academic Year</td>
+                <td>2024–2025</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Marks Table -->
+    <table class="marks">
+        <thead>
+            <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Credit</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>Grade Point</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for r in records %}
+            <tr>
+                <td>SUB{{ forloop.counter }}</td>
+                <td>{{ r.subject }}</td>
+                <td>{{ r.credit }}</td>
+                <td>{{ r.marks }}</td>
+                <td>{{ r.grade }}</td>
+                <td>{{ r.grade_point }}</td>
+                <td>
+                       <div class="student-photo">
+        <img src="{{ r.Student_Image.url }}" alt="Student Photo">
+        <p>{{ roll_no }}</p>
+    </div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- SGPA -->
+    <div class="sgpa-box">
+        SGPA : {{ sgpa }}
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="signature">
+            <span></span>
+            Controller of Examinations
+        </div>
+
+        <div class="signature">
+            <span></span>
+            Registrar
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
